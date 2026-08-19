@@ -9,15 +9,15 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #0A0E13;
-    --panel: #10161D;
-    --panel-2: #151D26;
-    --line: #212B35;
-    --text: #C9D3DB;
-    --text-dim: #6B7A88;
-    --amber: #F0B429;
-    --teal: #2DD9C4;
-    --danger: #FF5C5C;
+    --bg: #1B0F22;
+    --panel: #271331;
+    --panel-2: #321A3E;
+    --line: #4A2A57;
+    --text: #F3E1F0;
+    --text-dim: #B98FC9;
+    --amber: #FF4FA3;
+    --teal: #C084FC;
+    --danger: #FF5C8A;
     --mono: 'JetBrains Mono', monospace;
     --sans: 'Inter', sans-serif;
   }
@@ -29,16 +29,16 @@
     font-family:var(--sans);
     line-height:1.6;
     background-image:
-      radial-gradient(circle at 15% 0%, rgba(45,217,196,0.06), transparent 40%),
-      radial-gradient(circle at 85% 10%, rgba(240,180,41,0.05), transparent 40%);
+      radial-gradient(circle at 15% 0%, rgba(192,132,252,0.06), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(255,79,163,0.05), transparent 40%);
   }
-  ::selection{background:var(--amber); color:#0A0E13;}
+  ::selection{background:var(--amber); color:#1B0F22;}
 
   .topbar{
     position:sticky; top:0; z-index:50;
     display:flex; align-items:center; justify-content:space-between;
     padding:16px 32px;
-    background:rgba(10,14,19,0.85);
+    background:rgba(27,15,34,0.85);
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
@@ -53,7 +53,7 @@
   .topbar nav a:hover{color:var(--amber);}
   .score-chip{
     font-family:var(--mono); font-size:12px; color:var(--amber);
-    border:1px solid #3a3320; background:rgba(240,180,41,0.08);
+    border:1px solid #4A1F3D; background:rgba(255,79,163,0.08);
     padding:6px 12px; border-radius:20px;
   }
 
@@ -66,7 +66,7 @@
   }
   .hero h1{
     font-family:var(--mono); font-weight:800; font-size:clamp(34px,6vw,58px);
-    line-height:1.05; letter-spacing:-1px; color:#EDEFF1;
+    line-height:1.05; letter-spacing:-1px; color:#FBEAF7;
   }
   .hero h1 span{color:var(--amber);}
   .hero p{
@@ -85,7 +85,7 @@
     max-width:980px; margin:0 auto 70px; padding:0 32px;
   }
   .console{
-    font-family:var(--mono); font-size:12.5px; background:#080B0F;
+    font-family:var(--mono); font-size:12.5px; background:#170A1D;
     border:1px solid var(--line); border-radius:10px; overflow:hidden;
   }
   .console-head{
@@ -93,7 +93,7 @@
     border-bottom:1px solid var(--line); color:var(--text-dim);
   }
   .console-head span.d{width:9px; height:9px; border-radius:50%; display:inline-block;}
-  .console-head .d1{background:#FF5C5C;} .console-head .d2{background:#F0B429;} .console-head .d3{background:#2DD9C4;}
+  .console-head .d1{background:#FF5C8A;} .console-head .d2{background:#FF4FA3;} .console-head .d3{background:#C084FC;}
   .console-body{padding:14px 16px; height:150px; overflow-y:auto;}
   .console-body .line{margin-bottom:5px; white-space:pre-wrap; word-break:break-word;}
   .console-body .t{color:var(--text-dim);}
@@ -118,18 +118,18 @@
   }
   .range-title{display:flex; align-items:center; gap:12px;}
   .range-num{font-family:var(--mono); color:var(--text-dim); font-size:13px;}
-  .range-title h2{font-family:var(--mono); font-size:18px; color:#EDEFF1; font-weight:700;}
+  .range-title h2{font-family:var(--mono); font-size:18px; color:#FBEAF7; font-weight:700;}
   .diff{
     font-family:var(--mono); font-size:10.5px; padding:4px 9px; border-radius:20px;
     text-transform:uppercase; letter-spacing:0.5px; white-space:nowrap; height:fit-content;
   }
-  .diff.low{color:var(--teal); background:rgba(45,217,196,0.1); border:1px solid rgba(45,217,196,0.3);}
-  .diff.med{color:var(--amber); background:rgba(240,180,41,0.1); border:1px solid rgba(240,180,41,0.3);}
-  .diff.high{color:var(--danger); background:rgba(255,92,92,0.1); border:1px solid rgba(255,92,92,0.3);}
+  .diff.low{color:var(--teal); background:rgba(192,132,252,0.1); border:1px solid rgba(192,132,252,0.3);}
+  .diff.med{color:var(--amber); background:rgba(255,79,163,0.1); border:1px solid rgba(255,79,163,0.3);}
+  .diff.high{color:var(--danger); background:rgba(255,92,138,0.1); border:1px solid rgba(255,92,138,0.3);}
   .range-desc{color:var(--text-dim); font-size:14.5px; margin:14px 0 10px; max-width:660px;}
   .waf-note{
     font-family:var(--mono); font-size:12px; color:var(--amber);
-    background:rgba(240,180,41,0.07); border:1px solid rgba(240,180,41,0.25);
+    background:rgba(255,79,163,0.07); border:1px solid rgba(255,79,163,0.25);
     padding:9px 12px; border-radius:7px; margin-bottom:20px; display:inline-block;
   }
   .status-tag{
@@ -144,14 +144,14 @@
   }
   label{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); display:block; margin-bottom:7px; text-transform:uppercase; letter-spacing:0.5px;}
   input[type=text], input[type=password], input[type=number], textarea{
-    width:100%; background:#0B0F14; border:1px solid var(--line); color:var(--text);
+    width:100%; background:#200D28; border:1px solid var(--line); color:var(--text);
     padding:11px 13px; border-radius:7px; font-family:var(--mono); font-size:13.5px; margin-bottom:16px;
   }
   textarea{resize:vertical; min-height:70px;}
   input:focus, textarea:focus{outline:none; border-color:var(--teal);}
   button{
     font-family:var(--mono); font-size:12.5px; font-weight:700; letter-spacing:0.3px;
-    background:var(--amber); color:#171308; border:none; padding:11px 20px; border-radius:7px;
+    background:var(--amber); color:#2B0A22; border:none; padding:11px 20px; border-radius:7px;
     cursor:pointer; text-transform:uppercase;
   }
   button:hover{filter:brightness(1.08);}
@@ -160,10 +160,10 @@
   .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center;}
   .output{
     margin-top:16px; padding:14px 16px; border-radius:7px; font-family:var(--mono); font-size:13px;
-    background:#0B0F14; border:1px solid var(--line); min-height:20px; word-break:break-word;
+    background:#200D28; border:1px solid var(--line); min-height:20px; word-break:break-word;
   }
-  .output.flag{border-color:rgba(45,217,196,0.4); color:var(--teal); background:rgba(45,217,196,0.06);}
-  .output.blocked{border-color:rgba(255,92,92,0.4); color:var(--danger); background:rgba(255,92,92,0.06);}
+  .output.flag{border-color:rgba(192,132,252,0.4); color:var(--teal); background:rgba(192,132,252,0.06);}
+  .output.blocked{border-color:rgba(255,92,138,0.4); color:var(--danger); background:rgba(255,92,138,0.06);}
   .hint{
     margin-top:14px; font-size:12.5px; color:var(--text-dim); cursor:pointer; font-family:var(--mono);
     display:inline-block; border-bottom:1px dashed var(--line);
@@ -171,14 +171,14 @@
   .hint-body{display:none; margin-top:10px; font-size:12.5px; color:var(--text-dim); border-left:2px solid var(--line); padding-left:12px;}
   .hint-body.show{display:block;}
   .token-box{
-    font-family:var(--mono); font-size:12px; color:var(--teal); background:#0B0F14;
+    font-family:var(--mono); font-size:12px; color:var(--teal); background:#200D28;
     border:1px solid var(--line); padding:12px; border-radius:7px; margin-bottom:16px; word-break:break-all;
   }
 
   .cours-intro{
     max-width:980px; margin:0 auto 30px; padding:0 32px;
   }
-  code{font-family:var(--mono); background:#0B0F14; padding:1px 6px; border-radius:4px; font-size:0.9em; color:var(--teal);}
+  code{font-family:var(--mono); background:#200D28; padding:1px 6px; border-radius:4px; font-size:0.9em; color:var(--teal);}
 
   footer{
     max-width:980px; margin:70px auto 60px; padding:28px 32px 0; border-top:1px solid var(--line);
@@ -586,6 +586,39 @@ function autoBrute(){
       runBrute();
     }
   }, 70);
+}
+
+/* ---------------- Range 6: header spoofing via curl -H (X-Forwarded-For trust bug) ---------------- */
+function isPrivateIp(ip){
+  var parts = ip.split(".").map(Number);
+  if(parts.length !== 4 || parts.some(function(n){ return isNaN(n) || n < 0 || n > 255; })) return false;
+  if(parts[0] === 10) return true;
+  if(parts[0] === 192 && parts[1] === 168) return true;
+  if(parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) return true;
+  if(parts[0] === 127) return true;
+  return false;
+}
+function runCurl(){
+  var cmd = document.getElementById("curlInput").value;
+  var out = document.getElementById("curlOutput");
+  var match = cmd.match(/X-Forwarded-For:\s*"?([0-9.]+)"?/i);
+  if(!match){
+    out.classList.remove("flag");
+    out.textContent = "curl: en-tête X-Forwarded-For introuvable dans la commande — HTTP/1.1 400 Bad Request.";
+    log("Range 06: aucune en-tête X-Forwarded-For détectée", "warn");
+    return;
+  }
+  var ip = match[1];
+  if(isPrivateIp(ip)){
+    out.classList.add("flag");
+    out.innerHTML = "HTTP/1.1 200 OK<br>X-Forwarded-For reçu : " + ip + " (reconnu comme réseau interne)<br>Accès /admin accordé.<br><br>⚠ FLAG_HEADER_SPOOF_CAPTURED — le serveur fait confiance à un en-tête entièrement contrôlé par le client.";
+    log("Range 06: X-Forwarded-For falsifié accepté (" + ip + "), accès admin obtenu sans vérification", "bad");
+    markSolved("r6");
+  } else {
+    out.classList.remove("flag");
+    out.innerHTML = "HTTP/1.1 403 Forbidden<br>X-Forwarded-For reçu : " + ip + " — IP publique, hors réseau interne.";
+    log("Range 06: IP publique refusée (" + ip + ")", "t");
+  }
 }
 </script>
 

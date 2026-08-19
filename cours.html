@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BREACHRANGE — Cours & Ressources</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1B0F22;
+    --panel: #271331;
+    --panel-2: #321A3E;
+    --line: #4A2A57;
+    --text: #F3E1F0;
+    --text-dim: #B98FC9;
+    --amber: #FF4FA3;
+    --teal: #C084FC;
+    --danger: #FF5C8A;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(192,132,252,0.06), transparent 40%),
+      radial-gradient(circle at 85% 10%, rgba(255,79,163,0.05), transparent 40%);
+  }
+  ::selection{background:var(--amber); color:#1B0F22;}
+
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px;
+    background:rgba(27,15,34,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    font-family:var(--mono); font-weight:800; letter-spacing:0.5px;
+    color:var(--text); font-size:15px; display:flex; align-items:center; gap:10px;
+  }
+  .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--teal); box-shadow:0 0 12px var(--teal); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+  .topbar nav{display:flex; gap:22px; font-family:var(--mono); font-size:12.5px;}
+  .topbar nav a{color:var(--text-dim); text-decoration:none; letter-spacing:0.3px;}
+  .topbar nav a:hover{color:var(--amber);}
+  .back-chip{
+    font-family:var(--mono); font-size:12px; color:var(--teal);
+    border:1px solid rgba(192,132,252,0.3); background:rgba(192,132,252,0.08);
+    padding:6px 12px; border-radius:20px; text-decoration:none;
+  }
+  .back-chip:hover{background:rgba(192,132,252,0.16);}
+
+  .hero{
+    padding:70px 32px 40px; max-width:980px; margin:0 auto; text-align:left;
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--teal);
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:18px; display:block;
+  }
+  .hero h1{
+    font-family:var(--mono); font-weight:800; font-size:clamp(28px,5vw,44px);
+    line-height:1.1; letter-spacing:-1px; color:#FBEAF7;
+  }
+  .hero p{
+    margin-top:18px; max-width:680px; font-size:15.5px; color:var(--text-dim);
+  }
+
+  .toc{
+    max-width:980px; margin:0 auto 40px; padding:0 32px;
+    display:flex; flex-wrap:wrap; gap:10px;
+  }
+  .toc a{
+    font-family:var(--mono); font-size:11.5px; color:var(--text-dim); text-decoration:none;
+    border:1px solid var(--line); padding:7px 13px; border-radius:20px; background:var(--panel);
+  }
+  .toc a:hover{color:var(--amber); border-color:var(--amber);}
+
+  section.wrap{
+    max-width:980px; margin:0 auto 26px; padding:0 32px;
+  }
+  .section-title{
+    font-family:var(--mono); font-size:20px; color:#FBEAF7; margin:50px 0 18px;
+  }
+  .section-title span{color:var(--text-dim); font-size:14px; display:block; margin-top:6px; font-family:var(--sans);}
+
+  .course-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:26px 28px; margin-bottom:18px;
+  }
+  .course-card h3{font-family:var(--mono); font-size:16px; color:var(--amber); margin-bottom:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .course-card .tag-inline{font-size:10.5px; color:var(--text-dim); border:1px solid var(--line); padding:3px 8px; border-radius:20px; text-transform:uppercase; letter-spacing:0.5px;}
+  .course-block{margin-bottom:16px;}
+  .course-block h4{font-family:var(--mono); font-size:11.5px; color:var(--teal); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;}
+  .course-list{list-style:none; padding:0;}
+  .course-list li{font-size:13.5px; color:var(--text); padding:5px 0 5px 18px; position:relative;}
+  .course-list li::before{content:'→'; position:absolute; left:0; color:var(--text-dim);}
+  .course-links{display:flex; flex-wrap:wrap; gap:10px;}
+  .course-links a{
+    font-family:var(--mono); font-size:11.5px; color:var(--teal); text-decoration:none;
+    border:1px solid rgba(192,132,252,0.3); background:rgba(192,132,252,0.06);
+    padding:6px 12px; border-radius:20px;
+  }
+  .course-links a:hover{background:rgba(192,132,252,0.14);}
+
+  pre.cmd{
+    font-family:var(--mono); font-size:12.5px; color:var(--teal);
+    background:#170A1D; border:1px solid var(--line); border-radius:8px;
+    padding:14px 16px; overflow-x:auto; margin:10px 0 16px; line-height:1.7;
+  }
+  pre.cmd .c{color:var(--text-dim);}
+  code{font-family:var(--mono); background:#200D28; padding:1px 6px; border-radius:4px; font-size:0.9em; color:var(--teal);}
+
+  .exo-card{
+    background:var(--panel-2); border:1px solid var(--line); border-radius:12px;
+    padding:22px 26px; margin-bottom:16px; position:relative; overflow:hidden;
+  }
+  .exo-card::before{content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--amber);}
+  .exo-card h4{font-family:var(--mono); font-size:14.5px; color:#FBEAF7; margin-bottom:8px; display:flex; align-items:center; gap:10px;}
+  .exo-num{font-family:var(--mono); font-size:11px; color:var(--bg); background:var(--amber); padding:2px 8px; border-radius:20px; font-weight:700;}
+  .exo-card p{font-size:13.5px; color:var(--text-dim); margin-bottom:6px;}
+  .exo-card .goal{font-size:13.5px; color:var(--text);}
+  .exo-card .goal b{color:var(--teal); font-family:var(--mono); font-weight:700;}
+
+  .safe-note{
+    font-family:var(--mono); font-size:12px; color:var(--amber);
+    background:rgba(255,79,163,0.07); border:1px solid rgba(255,79,163,0.25);
+    padding:12px 16px; border-radius:8px; margin:0 auto 30px; max-width:980px;
+  }
+  .safe-note-wrap{padding:0 32px;}
+
+  footer{
+    max-width:980px; margin:70px auto 60px; padding:28px 32px 0; border-top:1px solid var(--line);
+    font-family:var(--mono); font-size:12px; color:var(--text-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  }
+
+  @media(max-width:640px){
+    .topbar nav{display:none;}
+    .hero{padding:50px 20px 30px;}
+    section.wrap{padding:0 20px;}
+    .toc, .safe-note-wrap{padding:0 20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> BREACHRANGE — Cours</div>
+  <nav>
+    <a href="#xss">XSS</a>
+    <a href="#sqli">SQLi</a>
+    <a href="#idor">IDOR</a>
+    <a href="#brute">Brute-force</a>
+    <a href="#headers">Headers</a>
+    <a href="#curl">Curl/HTTP</a>
+    <a href="#exos">Exercices</a>
+  </nav>
+  <a class="back-chip" href="breachrange(2).html">← Retour au lab</a>
+</div>
+
+<div class="hero">
+  <span class="eyebrow">// learning</span>
+  <h1>Théorie, techniques &amp; exercices pratiques</h1>
+  <p>Un onglet dédié pour approfondir chaque module du lab : les notions à connaître, la méthodologie d'exploitation, la remédiation côté défense, et des exercices concrets pour t'entraîner — dans le lab, et en dehors avec de vraies commandes curl sur un bac à sable public.</p>
+</div>
+
+<div class="toc">
+  <a href="#xss">01 XSS</a>
+  <a href="#sqli">02 SQLi</a>
+  <a href="#idor">03 IDOR</a>
+  <a href="#brute">04 Brute-force</a>
+  <a href="#headers">05 Headers</a>
+  <a href="#curl">06 Curl/HTTP</a>
+  <a href="#exos">📝 Exercices</a>
+  <a href="#ressources">📖 Ressources</a>
+</div>
+
+<section class="wrap">
+  <div class="course-card" id="xss">
+    <h3>01 · Cross-Site Scripting (XSS) <span class="tag-inline">Client-side</span></h3>
+    <div class="course-block">
+      <h4>Notions à connaître</h4>
+      <ul class="course-list">
+        <li>Différence entre XSS reflected, stored et DOM-based</li>
+        <li>Contexte d'injection (HTML, attribut, JS, URL) et son impact sur le payload</li>
+        <li>Fonctionnement d'un filtre/WAF à passe unique et ses limites (non récursif)</li>
+        <li>Encodage de sortie (HTML entity encoding) comme véritable remédiation</li>
+      </ul>
+    </div>
+    <div class="course-block">
+      <h4>Techniques</h4>
+      <ul class="course-list">
+        <li>Bypass par imbrication de motifs filtrés (double encodage du pattern)</li>
+        <li>Vecteurs alternatifs : balises &lt;img&gt;, &lt;svg&gt;, event handlers non listés</li>
+        <li>Remédiation : Content-Security-Policy, échappement contextuel, sanitisation côté serveur</li>
+      </ul>
+    </div>
+    <div class="course-links">
+      <a href="https://owasp.org/www-community/attacks/xss/" target="_blank" rel="noopener">OWASP — XSS</a>
+      <a href="https://portswigger.net/web-security/cross-site-scripting" target="_blank" rel="noopener">PortSwigger Academy — XSS</a>
+    </div>
+  </div>
+
+  <div class="course-card" id="sqli">
+    <h3>02 · SQL Injection <span class="tag-inline">Backend</span></h3>
+    <div class="course-block">
+      <h4>Notions à connaître</h4>
+      <ul class="course-list">
+        <li>Requêtes préparées / paramétrées vs concaténation de chaînes</li>
+        <li>Injection in-band, blind (boolean/time-based), out-of-band</li>
+        <li>Pourquoi un filtre de mot-clé (blacklist) est intrinsèquement contournable</li>
+      </ul>
+    </div>
+    <div class="course-block">
+      <h4>Techniques</h4>
+      <ul class="course-list">
+        <li>Bypass par duplication imbriquée du mot-clé filtré</li>
+        <li>Variantes de casse, commentaires SQL, encodage pour échapper à un filtre naïf</li>
+        <li>Remédiation : requêtes préparées (prepared statements), ORM, moindre privilège en base</li>
+      </ul>
+    </div>
+    <div class="course-links">
+      <a href="https://owasp.org/www-community/attacks/SQL_Injection" target="_blank" rel="noopener">OWASP — SQL Injection</a>
+      <a href="https://portswigger.net/web-security/sql-injection" target="_blank" rel="noopener">PortSwigger Academy — SQLi</a>
+    </div>
+  </div>
+
+  <div class="course-card" id="idor">
+    <h3>03 · IDOR / Broken Access Control <span class="tag-inline">Logique métier</span></h3>
+    <div class="course-block">
+      <h4>Notions à connaître</h4>
+      <ul class="course-list">
+        <li>Différence entre authentification et autorisation</li>
+        <li>Un token non signé (simple encodage base64) n'offre aucune garantie d'intégrité</li>
+        <li>Principe de contrôle d'accès côté serveur à chaque requête, jamais côté client</li>
+      </ul>
+    </div>
+    <div class="course-block">
+      <h4>Techniques</h4>
+      <ul class="course-list">
+        <li>Décodage/inspection de tokens (base64, JWT non vérifié) et modification des champs sensibles</li>
+        <li>Énumération d'identifiants (IDOR classique sur des ressources séquentielles)</li>
+        <li>Remédiation : signature/chiffrement des tokens (JWT signé, HMAC), vérification stricte des droits par ressource</li>
+      </ul>
+    </div>
+    <div class="course-links">
+      <a href="https://owasp.org/Top10/A01_2021-Broken_Access_Control/" target="_blank" rel="noopener">OWASP — Broken Access Control</a>
+      <a href="https://portswigger.net/web-security/access-control/idor" target="_blank" rel="noopener">PortSwigger Academy — IDOR</a>
+    </div>
+  </div>
+
+  <div class="course-card" id="brute">
+    <h3>04 · Brute-force &amp; Rate Limiting <span class="tag-inline">Authentification</span></h3>
+    <div class="course-block">
+      <h4>Notions à connaître</h4>
+      <ul class="course-list">
+        <li>Rate limiting par IP vs par compte vs par session — chacun a ses limites</li>
+        <li>Pourquoi une IP est un identifiant facilement usurpable (headers type X-Forwarded-For)</li>
+        <li>Défense en profondeur : CAPTCHA, verrouillage de compte, MFA, délais progressifs</li>
+      </ul>
+    </div>
+    <div class="course-block">
+      <h4>Techniques</h4>
+      <ul class="course-list">
+        <li>Rotation d'IP / falsification d'en-têtes pour contourner un blocage naïf</li>
+        <li>Remédiation : throttling côté serveur indépendant de l'IP déclarée, MFA, alerting sur volume anormal</li>
+      </ul>
+    </div>
+    <div class="course-links">
+      <a href="https://owasp.org/www-community/controls/Blocking_Brute_Force_Attacks" target="_blank" rel="noopener">OWASP — Blocking Brute Force</a>
+    </div>
+  </div>
+
+  <div class="course-card" id="headers">
+    <h3>05 · En-têtes de sécurité HTTP <span class="tag-inline">Hardening</span></h3>
+    <div class="course-block">
+      <h4>Notions à connaître</h4>
+      <ul class="course-list">
+        <li>Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options</li>
+        <li>Attributs de cookie : HttpOnly, Secure, SameSite</li>
+        <li>Ces en-têtes réduisent l'impact d'une faille, ils ne la corrigent pas à la source</li>
+      </ul>
+    </div>
+    <div class="course-links">
+      <a href="https://owasp.org/www-project-secure-headers/" target="_blank" rel="noopener">OWASP — Secure Headers Project</a>
+      <a href="https://securityheaders.com/" target="_blank" rel="noopener">securityheaders.com — scanner</a>
+    </div>
+  </div>
+
+  <div class="course-card" id="curl">
+    <h3>06 · Requêtes HTTP &amp; contournement via curl <span class="tag-inline">Nouveau</span></h3>
+    <div class="course-block">
+      <h4>Notions à connaître</h4>
+      <ul class="course-list">
+        <li>Anatomie d'une requête HTTP : méthode, URL, en-têtes, corps (body)</li>
+        <li>Un en-tête HTTP n'est qu'une déclaration texte envoyée par le client — rien ne garantit sa véracité côté serveur, sauf vérification explicite</li>
+        <li>Un reverse proxy correctement configuré doit réécrire/valider X-Forwarded-For ; une mauvaise config fait confiance à la valeur envoyée par n'importe qui (voir module 06 du lab)</li>
+        <li>Origin / Referer sont déclaratifs : une politique CORS mal implémentée qui s'y fie aveuglément est contournable</li>
+      </ul>
+    </div>
+    <div class="course-block">
+      <h4>Techniques avec curl</h4>
+      <p style="font-size:13px; color:var(--text-dim); margin-bottom:10px;">Exemples génériques, à n'utiliser que sur ce lab, un bac à sable public dédié aux tests (comme httpbin.org), ou une cible pour laquelle tu as une autorisation explicite.</p>
+      <pre class="cmd"><span class="c"># Inspecter les en-têtes de réponse d'un site</span>
+curl -I https://exemple.tld
+
+<span class="c"># Falsifier une IP source déclarée (comme dans le module 06)</span>
+curl -H "X-Forwarded-For: 127.0.0.1" https://exemple.tld/admin
+
+<span class="c"># Tester une politique CORS avec un Origin arbitraire</span>
+curl -H "Origin: https://site-tiers.tld" -I https://exemple.tld/api
+
+<span class="c"># Changer explicitement de méthode HTTP</span>
+curl -X PUT https://exemple.tld/resource
+
+<span class="c"># Tenter un contournement de méthode via en-tête (à tester, souvent inefficace si bien codé)</span>
+curl -X POST -H "X-HTTP-Method-Override: GET" https://exemple.tld/admin
+
+<span class="c"># Envoyer un corps JSON</span>
+curl -X POST -H "Content-Type: application/json" \
+  -d '{"role":"admin"}' https://exemple.tld/profile
+
+<span class="c"># Mode verbeux : voir la requête ET la réponse complètes</span>
+curl -v https://exemple.tld
+
+<span class="c"># Suivre les redirections</span>
+curl -L https://exemple.tld</pre>
+    </div>
+    <div class="course-block">
+      <h4>Remédiation côté défense</h4>
+      <ul class="course-list">
+        <li>Ne jamais faire confiance à un en-tête fourni par le client pour une décision de sécurité, sauf s'il est écrasé par un proxy de confiance juste avant l'application</li>
+        <li>Whitelist stricte pour CORS, jamais de reflet automatique de l'Origin reçu</li>
+        <li>Valider la méthode HTTP et le corps de la requête côté serveur, indépendamment des en-têtes d'override</li>
+      </ul>
+    </div>
+    <div class="course-links">
+      <a href="https://portswigger.net/web-security/cors" target="_blank" rel="noopener">PortSwigger Academy — CORS</a>
+      <a href="https://portswigger.net/web-security/request-smuggling" target="_blank" rel="noopener">PortSwigger Academy — Request Smuggling</a>
+      <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">Documentation curl</a>
+    </div>
+  </div>
+</section>
+
+<h2 class="section-title" id="exos" style="max-width:980px; margin-left:auto; margin-right:auto; padding:0 32px;">📝 Exercices pratiques<span>Pour vraiment s'entraîner, pas juste lire — à faire dans le lab et en dehors</span></h2>
+
+<div class="safe-note-wrap">
+  <div class="safe-note">⚠ Les commandes curl ci-dessous ciblent uniquement <code>httpbin.org</code>, un service public gratuit dédié aux tests HTTP (il te renvoie simplement les en-têtes/données que tu lui envoies). Ne jamais reproduire ces techniques sur un site sans autorisation explicite.</div>
+</div>
+
+<section class="wrap">
+  <div class="exo-card">
+    <h4><span class="exo-num">01</span> XSS — trouve un second payload</h4>
+    <p>Dans le module 01 du lab, l'indice donne une piste pour un seul bypass.</p>
+    <p class="goal"><b>Objectif :</b> trouve deux payloads différents qui contournent le filtre WAF (pas seulement celui suggéré par l'indice). Pour chacun, identifie quel motif est dupliqué et pourquoi la regex à passe unique ne le détecte plus après la première suppression.</p>
+  </div>
+
+  <div class="exo-card">
+    <h4><span class="exo-num">02</span> SQLi — teste 3 variantes de bypass</h4>
+    <p>Le filtre du module 02 ne retire "or" qu'une seule fois, insensible à la casse.</p>
+    <p class="goal"><b>Objectif :</b> écris 3 variantes de contournement (position différente dans la chaîne, casse différente, mot de passe vs nom d'utilisateur) et vérifie lesquelles fonctionnent réellement.</p>
+  </div>
+
+  <div class="exo-card">
+    <h4><span class="exo-num">03</span> IDOR — isole chaque champ du token</h4>
+    <p>Le module 03 accepte un accès admin si <code>role</code> vaut "admin" OU si <code>id</code> vaut 1.</p>
+    <p class="goal"><b>Objectif :</b> modifie uniquement le champ <code>id</code> à 1 sans toucher à <code>role</code>, observe le résultat. Puis fais l'inverse (modifie seulement <code>role</code>). Note la différence entre les deux réponses du serveur simulé.</p>
+  </div>
+
+  <div class="exo-card">
+    <h4><span class="exo-num">04</span> Brute-force — résous-le à la main</h4>
+    <p>Le bouton "Auto" du module 04 fait tout le travail à ta place.</p>
+    <p class="goal"><b>Objectif :</b> sans utiliser "Auto", résous le module manuellement en changeant l'IP simulée toi-même après chaque blocage à 5 tentatives. Compte le nombre total de tentatives et d'IP utilisées pour trouver le PIN.</p>
+  </div>
+
+  <div class="exo-card">
+    <h4><span class="exo-num">05</span> Header spoofing — couvre toutes les plages privées</h4>
+    <p>Le module 06 accepte trois plages RFC1918 plus localhost.</p>
+    <p class="goal"><b>Objectif :</b> vérifie d'abord qu'une IP publique est bien refusée, puis teste chacune des plages 10.x.x.x, 172.16-31.x.x, 192.168.x.x et 127.0.0.1 pour confirmer qu'elles sont toutes acceptées par le serveur simulé.</p>
+  </div>
+
+  <div class="exo-card">
+    <h4><span class="exo-num">06</span> curl réel — observe un vrai serveur recevoir tes en-têtes</h4>
+    <p>Ouvre un terminal et exécute ces commandes contre <code>httpbin.org</code> (bac à sable public, sans risque) :</p>
+    <pre class="cmd">curl -I https://httpbin.org/headers
+
+curl https://httpbin.org/headers \
+  -H "X-Forwarded-For: 10.0.0.1"
+
+curl https://httpbin.org/headers \
+  -H "X-Forwarded-For: 10.0.0.1" \
+  -H "X-Forwarded-For: 8.8.8.8"</pre>
+    <p class="goal"><b>Objectif :</b> compare les résultats renvoyés par les trois commandes. Réfléchis à ce qui se passerait si un serveur mal configuré lisait la mauvaise valeur en cas d'en-têtes X-Forwarded-For dupliqués — c'est un vecteur réel utilisé en header injection / request smuggling.</p>
+  </div>
+
+  <div class="exo-card">
+    <h4><span class="exo-num">07</span> Audit d'en-têtes — applique la checklist du module 05</h4>
+    <p>La checklist du module 05 liste les en-têtes de sécurité essentiels.</p>
+    <p class="goal"><b>Objectif :</b> lance <code>curl -I https://httpbin.org</code> (ou un site que tu es autorisé à tester) et compare les en-têtes présents dans la réponse avec la checklist. Combien manquent ? Quel serait l'impact concret de chaque en-tête manquant ?</p>
+  </div>
+
+  <div class="exo-card">
+    <h4><span class="exo-num">08</span> Défi final — les 5 flags sans aucun indice</h4>
+    <p>Une fois les modules compris.</p>
+    <p class="goal"><b>Objectif :</b> recharge le lab et capture les 5 flags (modules 01, 02, 03, 04 et 06) sans ouvrir un seul indice. Chronomètre-toi pour suivre ta progression au fil des sessions.</p>
+  </div>
+</section>
+
+<h2 class="section-title" id="ressources" style="max-width:980px; margin-left:auto; margin-right:auto; padding:0 32px;">📖 Ressources générales</h2>
+<section class="wrap">
+  <div class="course-card">
+    <div class="course-block">
+      <ul class="course-list">
+        <li>OWASP Top 10 — les 10 risques de sécurité web les plus critiques</li>
+        <li>PortSwigger Web Security Academy — cours gratuit et labs interactifs, très complet</li>
+        <li>TryHackMe / HackTheBox — plateformes de CTF et de labs pratiques progressifs</li>
+        <li>OverTheWire — wargames pour progresser sur les fondamentaux Linux/sécurité</li>
+        <li>httpbin.org — bac à sable public pour s'entraîner à manipuler des requêtes HTTP sans risque</li>
+      </ul>
+    </div>
+    <div class="course-links">
+      <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">OWASP Top 10</a>
+      <a href="https://portswigger.net/web-security" target="_blank" rel="noopener">PortSwigger Academy</a>
+      <a href="https://tryhackme.com" target="_blank" rel="noopener">TryHackMe</a>
+      <a href="https://www.hackthebox.com" target="_blank" rel="noopener">HackTheBox</a>
+      <a href="https://overthewire.org/wargames/" target="_blank" rel="noopener">OverTheWire</a>
+      <a href="https://httpbin.org" target="_blank" rel="noopener">httpbin.org</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>BREACHRANGE — projet perso de Kheira · <a href="https://github.com/k-9-user" style="color:var(--teal); text-decoration:none;">github.com/k-9-user</a> · environnement 100% isolé, aucune cible réelle</span>
+  <a href="breachrange(2).html" style="color:var(--teal); text-decoration:none;">← Retour au lab</a>
+</footer>
+
+</body>
+</html>
