@@ -175,6 +175,11 @@
     border:1px solid var(--line); padding:12px; border-radius:7px; margin-bottom:16px; word-break:break-all;
   }
 
+  .cours-intro{
+    max-width:980px; margin:0 auto 30px; padding:0 32px;
+  }
+  code{font-family:var(--mono); background:#0B0F14; padding:1px 6px; border-radius:4px; font-size:0.9em; color:var(--teal);}
+
   footer{
     max-width:980px; margin:70px auto 60px; padding:28px 32px 0; border-top:1px solid var(--line);
     font-family:var(--mono); font-size:12px; color:var(--text-dim); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
@@ -198,8 +203,10 @@
     <a href="#r3">03 IDOR</a>
     <a href="#r4">04 Brute-force</a>
     <a href="#r5">05 Headers</a>
+    <a href="#r6">06 Curl/Headers</a>
+    <a href="cours.html" target="_blank" rel="noopener">📚 Cours ↗</a>
   </nav>
-  <div class="score-chip" id="scoreChip">0 / 4 flags capturées</div>
+  <div class="score-chip" id="scoreChip">0 / 5 flags capturées</div>
 </div>
 
 <div class="hero">
@@ -358,13 +365,41 @@
   </div>
 </section>
 
+<!-- ============ RANGE 6 — Contrôle d'accès basé sur un en-tête falsifiable (curl -H) ============ -->
+<section class="range" id="r6">
+  <div class="range-card" id="card-r6">
+    <div class="range-head">
+      <div class="range-title">
+        <span class="range-num">06</span>
+        <h2>Headers falsifiés — accès admin réservé au réseau interne</h2>
+      </div>
+      <span class="diff med">Moyen</span>
+    </div>
+    <p class="range-desc">Le "serveur" simulé n'autorise l'accès à <code>/admin</code> que si la requête semble provenir du réseau interne, via l'en-tête <code>X-Forwarded-For</code>. Mais il fait confiance à cet en-tête sans vérifier qui l'a réellement envoyé — exactement ce que tu peux tester en local avec <code>curl -H</code>. But : obtenir l'accès admin en falsifiant l'en-tête.</p>
+    <div class="waf-note">🛡 Contrôle actif : accès autorisé uniquement si X-Forwarded-For pointe vers une IP privée (RFC1918) ou localhost</div>
+    <div class="lab-box">
+      <label>Commande curl simulée (édite l'en-tête X-Forwarded-For)</label>
+      <textarea id="curlInput">curl -H "X-Forwarded-For: 8.8.8.8" https://lab.local/admin</textarea>
+      <div class="row"><button onclick="runCurl()">Envoyer la requête</button></div>
+      <div class="output" id="curlOutput">— aucune requête envoyée —</div>
+      <span class="hint" onclick="this.nextElementSibling.classList.toggle('show')">indice</span>
+      <div class="hint-body">Le serveur ne vérifie jamais d'où vient réellement la requête, il fait aveuglément confiance à la valeur déclarée dans l'en-tête. Essaie une IP privée : 10.x.x.x, 192.168.x.x, 172.16-31.x.x, ou 127.0.0.1.</div>
+    </div>
+    <div class="status-tag" id="status-r6" style="margin-top:16px;"><span class="sq"></span> non résolu</div>
+  </div>
+</section>
+
+<div class="cours-intro" style="margin-top:50px;">
+  <p style="font-family:var(--mono); font-size:13px;">📚 Envie de comprendre la théorie derrière chaque module, avec des exercices pour t'entraîner en dehors du lab ? <a href="cours.html" target="_blank" rel="noopener" style="color:var(--teal);">→ Ouvrir le cours dans un nouvel onglet</a></p>
+</div>
+
 <footer>
   <span>BREACHRANGE — projet perso de Kheira · <a href="https://github.com/k-9-user" style="color:var(--teal); text-decoration:none;">github.com/k-9-user</a> · environnement 100% isolé, aucune cible réelle</span>
-  <span id="finalScore">0 / 4 flags</span>
+  <span id="finalScore">0 / 5 flags</span>
 </footer>
 
 <script>
-var solved = {r1:false, r2:false, r3:false, r4:false};
+var solved = {r1:false, r2:false, r3:false, r4:false, r6:false};
 
 function log(msg, cls){
   var body = document.getElementById("consoleBody");
@@ -385,8 +420,8 @@ function markSolved(id){
   tag.innerHTML = "<span class=\"sq\"></span> résolu ✓";
   var count = 0;
   for(var k in solved){ if(solved[k]) count++; }
-  document.getElementById("scoreChip").textContent = count + " / 4 flags capturées";
-  document.getElementById("finalScore").textContent = count + " / 4 flags";
+  document.getElementById("scoreChip").textContent = count + " / 5 flags capturées";
+  document.getElementById("finalScore").textContent = count + " / 5 flags";
 }
 
 /* ---------------- Range 1: XSS with single-pass blacklist WAF ---------------- */
